@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تولدت مبارک 🎂</title>
+  <!-- Persian fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Lalezar&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0f13;
+      --pink:#ff7fb4;
+      --pink-200:#ffc8de;
+      --pink-100:#ffe5f1;
+      --white:#ffffff;
+      --cake:#ffd8e8;
+      --cake-icing:#ffb6d9;
+      --candle:#fff6fb;
+      --flame-outer:#ff9933;
+      --flame-inner:#fff2a6;
+      --smoke:#b3b3b3;
+      --name:#ffd1e6;
+      --card:#fffdfb;
+      --card-shadow:rgba(0,0,0,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 800px at 50% -200px, #1a1a24 0%, var(--bg) 60%);
+      color:#f7f7f7;
+      font-family:"Vazirmatn", system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Kufi Arabic", sans-serif;
+      overflow-x:hidden;
+    }
+
+    .container{
+      min-height:100dvh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      padding:32px 16px 96px;
+    }
+
+    /* Top streamers */
+    .streamers{
+      position:fixed;
+      top:0;left:0;right:0;
+      height:120px;
+      pointer-events:none;
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      z-index:1;
+    }
+    .streamers span{
+      width:14px;height:120px;border-radius:12px;
+      background: linear-gradient(180deg, #fff, #ffe6f3 30%, #f0d0e7 70%);
+      box-shadow:0 6px 16px rgba(255,255,255,.2) inset;
+      transform:translateY(-100px) rotate(3deg);
+      animation:dropIn .9s ease forwards;
+      opacity:.8;
+    }
+    .streamers span.pink{
+      background: linear-gradient(180deg, var(--pink-200), var(--pink) 60%, #ff5ea3 100%);
+      box-shadow:0 6px 16px rgba(255,127,180,.35) inset;
+      transform:translateY(-120px) rotate(-2deg);
+      animation-delay:calc(var(--i)*.08s);
+    }
+    @keyframes dropIn{
+      to{ transform:translateY(0) rotate(var(--rot,0deg)); }
+    }
+
+    .scene{
+      position:relative;
+      width:min(820px, 92vw);
+      height:auto;
+      aspect-ratio: 16/10;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      filter: drop-shadow(0 20px 60px rgba(255,127,180,.15));
+    }
+
+    /* Cake SVG wrapper */
+    #cakeWrap{
+      width:min(700px, 92vw);
+      transition:opacity .8s ease, transform .8s ease;
+    }
+    #cakeWrap.fade-out{
+      opacity:0; transform:translateY(30px) scale(.98);
+      pointer-events:none;
+    }
+
+    /* Microphone hint */
+    #micHint{
+      position:fixed; inset:auto 12px 12px 12px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(8px);
+      padding:10px 14px; border-radius:14px;
+      font-size:14px; color:#eee;
+      display:flex; align-items:center; gap:10px;
+      z-index:3;
+      box-shadow:0 6px 22px rgba(0,0,0,.25);
+    }
+    #micHint.hidden{ display:none; }
+    #micHint button{
+      all:unset; cursor:pointer;
+      background:linear-gradient(135deg,#ff8ebc,#ff5ea3);
+      padding:8px 14px; border-radius:12px; color:#fff; font-weight:700;
+      box-shadow:0 8px 18px rgba(255,94,163,.35);
+    }
+
+    /* Name reveal */
+    .name{
+      position:absolute; top:8px; left:0; right:0;
+      text-align:center; font-family:"Lalezar", "Vazirmatn", cursive;
+      font-size: clamp(28px, 5vw, 64px);
+      letter-spacing:.5px;
+      color:var(--name);
+      text-shadow:0 2px 0 #ff7fb480, 0 8px 30px rgba(255,127,180,.35);
+      opacity:0; transform:translateY(-12px) scale(.97);
+      transition:transform .8s cubic-bezier(.2,.8,.2,1), opacity .8s ease;
+      z-index:2;
+      user-select:none;
+    }
+    .name.show{ opacity:1; transform:translateY(0) scale(1); }
+
+    /* Postcard */
+    .cardWrap{
+      position:absolute; inset:20% auto auto auto;
+      display:flex; justify-content:center;
+      width: min(900px, 96vw);
+      pointer-events:none;
+      opacity:0; transform:translateY(20px) scale(.98);
+      transition:opacity .8s ease .15s, transform .8s ease .15s;
+      z-index:2;
+    }
+    .cardWrap.show{ opacity:1; transform:translateY(0) scale(1); }
+    .postcard{
+      background:var(--card);
+      width:min(830px, 94vw);
+      aspect-ratio: 2.1 / 1;
+      border-radius:24px;
+      box-shadow:
+        0 18px 40px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.8),
+        inset 0 40px 60px rgba(0,0,0,.06);
+      position:relative;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      overflow:hidden;
+      transform-style:preserve-3d;
+      perspective:1200px;
+    }
+    .postcard::before{
+      /* center crease */
+      content:"";
+      position:absolute; top:0; bottom:0; left:50%; width:2px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.16) 15%, rgba(0,0,0,.28) 50%, rgba(0,0,0,.16) 85%, transparent);
+      z-index:2;
+      transform:translateX(-1px);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.5) inset;
+    }
+    .page{
+      padding: clamp(16px, 2.2vw, 26px);
+      position:relative;
+      display:flex; align-items:center; justify-content:center;
+      isolation:isolate;
+    }
+    .page::after{
+      /* slight inner shadow for depth */
+      content:"";
+      position:absolute; inset:0;
+      box-shadow: inset 0 1px 0 rgba(0,0,0,.05), inset 0 40px 70px rgba(0,0,0,.09);
+      border-radius:24px;
+      pointer-events:none;
+      z-index:1;
+    }
+    .page.left{ background:linear-gradient(90deg, #fffaf6 0%, #fffdfb 45%); }
+    .page.right{ background:linear-gradient(90deg, #fffdfb 55%, #fffaf6 100%); }
+
+    .page .content{
+      max-width:95%;
+      font-size: clamp(14px, 1.7vw, 20px);
+      line-height: 1.95;
+      color:#333;
+      text-align:justify;
+      font-weight:500;
+      z-index:2;
+    }
+    .poem{
+      font-weight:600;
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed; top:-10vh;
+      width:10px; height:16px;
+      border-radius:2px;
+      opacity:0.95;
+      pointer-events:none;
+      z-index:3;
+      animation:fall linear forwards;
+    }
+    @keyframes fall{
+      to{
+        transform: translateY(110vh) rotate(720deg);
+        opacity:1;
+      }
+    }
+
+    /* Accessibility button if mic fails */
+    #fallback{
+      position:fixed; left:12px; bottom:12px;
+      background:transparent; border:2px dashed rgba(255,255,255,.35);
+      color:#fff; padding:8px 12px; border-radius:12px;
+      font-weight:700; cursor:pointer;
+      display:none; z-index:4;
+    }
+    #fallback.show{ display:block; }
+
+    /* Cake SVG styling */
+    svg text, svg tspan{ pointer-events:none; user-select:none; }
+
+    .flame{
+      transform-origin:center;
+      animation:flicker .15s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 6px rgba(255,196,0,.8)) drop-shadow(0 0 18px rgba(255,140,0,.5));
+    }
+    @keyframes flicker{
+      from{ transform: translateY(-0.5px) scaleY(1.00) skewX(.4deg); }
+      to{   transform: translateY( 0.4px) scaleY(0.94) skewX(-.6deg); }
+    }
+    .flame.extinguish{
+      animation:none;
+      transition: transform .6s ease, opacity .6s ease, filter .6s ease;
+      transform: scaleY(0.05) translateY(6px);
+      opacity:0;
+      filter: none;
+    }
+
+    .smoke{
+      fill:url(#smokeGrad);
+      opacity:.9;
+      filter: blur(0.6px);
+      animation: rise 2.8s ease-out forwards;
+    }
+    @keyframes rise{
+      0%{ opacity:.0; transform: translateY(0) scale(.6); }
+      10%{ opacity:.85; }
+      100%{ opacity:0; transform: translateY(-120px) translateX(var(--drift, 10px)) scale(1.2); }
+    }
+
+    .hintPulse{
+      animation: hint 1.8s ease-in-out infinite;
+    }
+    @keyframes hint{
+      0%,100%{ transform:translateY(0); }
+      50%{ transform:translateY(-2px); }
+    }
+
+    /* Footer small note */
+    .note{
+      position:fixed; right:12px; bottom:12px;
+      font-size:12px; color:#bbb; opacity:.85;
+      user-select:none; pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="streamers" aria-hidden="true">
+    <span style="--i:0"></span>
+    <span class="pink" style="--i:1"></span>
+    <span style="--i:2"></span>
+    <span class="pink" style="--i:3"></span>
+    <span style="--i:4"></span>
+    <span class="pink" style="--i:5"></span>
+    <span style="--i:6"></span>
+    <span class="pink" style="--i:7"></span>
+  </div>
+
+  <div class="container">
+    <div class="scene">
+      <h1 class="name" id="name">سارینا امانی</h1>
+      <div class="cardWrap" id="cardWrap" aria-hidden="true">
+        <div class="postcard" role="img" aria-label="کارت پستال باز تبریک تولد با شعر و پیام">
+          <div class="page left">
+            <div class="content">
+              تولدت مبارک امیدوارم بهترین‌ها برات رقم بخوره و هر چی آرزو داری خاطره بشه
+            </div>
+          </div>
+          <div class="page right">
+            <div class="content poem">
+              یک جهان قاصدک ناز به راهت باشد<br/>
+              بوی گل، نذرِ قشنگیِ نگاهت باشد<br/>
+              و خداوند شب و روز و تمامِ لحظات<br/>
+              با همه قدرتِ خود پشت و پناهت باشد<br/>
+              تولدت مبارک
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cake SVG -->
+      <svg id="cakeWrap" viewBox="0 0 800 480" role="img" aria-label="کیک تولد صورتی و سفید با ۱۹ شمع">
+        <defs>
+          <linearGradient id="icing" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffd2e6"/>
+            <stop offset="100%" stop-color="#ffb6d9"/>
+          </linearGradient>
+          <linearGradient id="cakeBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffe3f0"/>
+            <stop offset="100%" stop-color="#ffc4dd"/>
+          </linearGradient>
+          <linearGradient id="candleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="100%" stop-color="#ffeaf5"/>
+          </linearGradient>
+          <radialGradient id="flameGrad" cx="50%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#fff7bf"/>
+            <stop offset="60%" stop-color="#ffd667"/>
+            <stop offset="100%" stop-color="#ff8c2d"/>
+          </radialGradient>
+          <radialGradient id="smokeGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(200,200,200,.9)"/>
+            <stop offset="100%" stop-color="rgba(200,200,200,0)"/>
+          </radialGradient>
+          <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#ff94bf" flood-opacity=".35"/>
+          </filter>
+        </defs>
+
+        <!-- Plate -->
+        <ellipse cx="400" cy="410" rx="260" ry="38" fill="#ffffff10"/>
+        <ellipse cx="400" cy="420" rx="240" ry="28" fill="#ffffff18"/>
+
+        <!-- Cake base -->
+        <g id="cake" filter="url(#softShadow)">
+          <!-- Body -->
+          <rect x="210" y="220" width="380" height="160" rx="26" fill="url(#cakeBody)"/>
+          <!-- Icing top -->
+          <path d="M220,220 h360 a24,24 0 0 1 24,24 v2 H196 v-2 a24,24 0 0 1 24,-24 z"
+                fill="url(#icing)"/>
+          <!-- Icing drips -->
+          <path d="
+            M220,246 
+            c12,26 18,36 34,20 
+            s12,-6 22,12
+            s28,10 30,-10
+            s18,-8 20,10
+            s28,14 34,-8
+            s18,-6 20,12
+            s24,10 28,-10
+            s18,-8 22,10
+            s26,10 32,-10
+            s18,-8 20,10
+            s22,10 28,-10
+            " fill="url(#icing)" opacity=".95"/>
+          <!-- Top ellipse -->
+          <ellipse cx="400" cy="220" rx="190" ry="40" fill="url(#icing)"/>
+        </g>
+
+        <!-- Candle group (created by JS) -->
+        <g id="candles"></g>
+
+        <!-- Smoke container -->
+        <g id="smokes"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div id="micHint" class="hintPulse" role="status">
+    <span>🎤 برای فوت کردن شمع‌ها اجازه دسترسی میکروفون بده و یک «فوووت» محکم بکن!</span>
+    <button id="askMic">اجازه می‌دم</button>
+  </div>
+
+  <button id="fallback" title="اگر میکروفون کار نکرد">خاموش‌کردن شمع‌ها</button>
+  <div class="note">برای بهترین نتیجه، صفحه باید با HTTPS باز شود تا میکروفون کار کند.</div>
+
+<script>
+(function(){
+  const CANDLE_COUNT = 19;
+  const candlesG = document.getElementById('candles');
+  const smokesG = document.getElementById('smokes');
+  const cakeWrap = document.getElementById('cakeWrap');
+  const nameEl = document.getElementById('name');
+  const cardWrap = document.getElementById('cardWrap');
+  const micHint = document.getElementById('micHint');
+  const askMicBtn = document.getElementById('askMic');
+  const fallbackBtn = document.getElementById('fallback');
+
+  // Create candles
+  const topY = 190; // approximate top surface
+  const startX = 400 - 170; // left start
+  const step = (340) / (CANDLE_COUNT - 1);
+  const flames = [];
+  const wickTops = []; // for smoke origin
+
+  for(let i=0; i<CANDLE_COUNT; i++){
+    const cx = startX + i * step;
+    const candle = document.createElementNS('http://www.w3.org/2000/svg','g');
+    candle.setAttribute('transform', `translate(${cx},${topY})`);
+
+    // candle body
+    const body = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    body.setAttribute('x', -6);
+    body.setAttribute('y', -40);
+    body.setAttribute('width', 12);
+    body.setAttribute('height', 40);
+    body.setAttribute('rx', 3);
+    body.setAttribute('fill', 'url(#candleGrad)');
+    body.setAttribute('stroke', '#ffd0ea');
+    body.setAttribute('stroke-width', '0.5');
+    candle.appendChild(body);
+
+    // pink stripes
+    for(let s=0; s<6; s++){
+      const stripe = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      stripe.setAttribute('x', -6);
+      stripe.setAttribute('y', -38 + s*7);
+      stripe.setAttribute('width', 12);
+      stripe.setAttribute('height', 3);
+      stripe.setAttribute('fill', s % 2 ? '#ffd1e8' : '#ff8fbd');
+      stripe.setAttribute('opacity', s%2? '.55' : '.85');
+      candle.appendChild(stripe);
+    }
+
+    // wick
+    const wick = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    wick.setAttribute('x', -0.6);
+    wick.setAttribute('y', -44);
+    wick.setAttribute('width', 1.2);
+    wick.setAttribute('height', 6);
+    wick.setAttribute('fill', '#333');
+    candle.appendChild(wick);
+
+    // flame shape
+    const flame = document.createElementNS('http://www.w3.org/2000/svg','path');
+    flame.setAttribute('d', 'M0,-52 C8,-44 6,-32 0,-28 C-6,-32 -8,-44 0,-52 Z');
+    flame.setAttribute('fill', 'url(#flameGrad)');
+    flame.setAttribute('class', 'flame');
+    candle.appendChild(flame);
+
+    candlesG.appendChild(candle);
+    flames.push(flame);
+    wickTops.push({x: cx, y: topY-44});
+  }
+
+  let audioCtx, analyser, micStream, rafId;
+  let blown = false;
+
+  function startMic(){
+    navigator.mediaDevices.getUserMedia({
+      audio: {
+        echoCancellation:true,
+        noiseSuppression:true,
+        autoGainControl:false
+      }
+    }).then(stream => {
+      micStream = stream;
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 2048;
+      src.connect(analyser);
+      listen();
+      micHint.classList.add('hidden');
+      fallbackBtn.classList.remove('show'); // mic granted
+    }).catch(err => {
+      console.warn('Mic denied:', err);
+      fallbackBtn.classList.add('show');
+      micHint.querySelector('span').textContent = '🎤 دسترسی به میکروفون رد شد — اگر خواستی می‌تونی از دکمه پایین برای خاموش‌کردن استفاده کنی.';
+    });
+  }
+
+  function listen(){
+    const buf = new Uint8Array(analyser.fftSize);
+    let hotFrames = 0;
+    const HOT_FRAMES_NEEDED = 6; // ~6*16ms ≈ 100ms
+    const loop = () => {
+      analyser.getByteTimeDomainData(buf);
+      // Compute average deviation from center (128)
+      let sum = 0;
+      for(let i=0;i<buf.length;i++){
+        sum += Math.abs(buf[i] - 128);
+      }
+      const avg = sum / buf.length; // ~0..128
+
+      // Heuristic threshold for "blow"
+      if(avg > 16){ // speaking softly ~10-14, strong blow ~18-35+
+        hotFrames++;
+      }else{
+        hotFrames = Math.max(0, hotFrames-1);
+      }
+
+      if(!blown && hotFrames >= HOT_FRAMES_NEEDED){
+        blown = true;
+        extinguish();
+        stopMic();
+      }
+      rafId = requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  function stopMic(){
+    if(rafId) cancelAnimationFrame(rafId);
+    if(micStream){
+      micStream.getTracks().forEach(t => t.stop());
+    }
+    if(audioCtx){
+      audioCtx.close();
+    }
+  }
+
+  function extinguish(){
+    // Flames out animation
+    flames.forEach(f => f.classList.add('extinguish'));
+
+    // Make smoke at each wick position
+    for(let i=0;i<wickTops.length;i++){
+      const pos = wickTops[i];
+      for(let p=0;p<3;p++){
+        const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        const r = 3 + Math.random()*4;
+        c.setAttribute('cx', pos.x + (Math.random()*8-4));
+        c.setAttribute('cy', pos.y - 2);
+        c.setAttribute('r', r);
+        c.setAttribute('class','smoke');
+        c.style.setProperty('--drift', (Math.random()*60-30)+'px');
+        smokesG.appendChild(c);
+        // remove later
+        setTimeout(()=> c.remove(), 3200 + Math.random()*500);
+      }
+    }
+
+    // After smoke, hide cake, show name, card & confetti
+    setTimeout(()=>{
+      cakeWrap.classList.add('fade-out');
+      showFinale();
+    }, 1200);
+  }
+
+  function showFinale(){
+    nameEl.classList.add('show');
+    cardWrap.classList.add('show');
+    confetti(140);
+  }
+
+  function confetti(count){
+    const colors = ['#ffffff', '#ffc0cb'];
+    for(let i=0;i<count;i++){
+      const el = document.createElement('span');
+      el.className = 'confetti';
+      const size = 6 + Math.random()*12;
+      el.style.width = (size * .7) + 'px';
+      el.style.height = size + 'px';
+      el.style.left = (Math.random()*100) + 'vw';
+      el.style.background = colors[Math.random()<.5?0:1];
+      el.style.animationDuration = (5 + Math.random()*4) + 's';
+      el.style.animationDelay = (Math.random()*0.8) + 's';
+      el.style.transform = `translateY(-10vh) rotate(${Math.random()*360}deg)`;
+      el.style.borderRadius = (Math.random()<.5 ? '2px' : '50% 50% 20% 20%');
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(), 10000);
+    }
+  }
+
+  // Wire UI
+  askMicBtn.addEventListener('click', startMic);
+  fallbackBtn.addEventListener('click', ()=>{
+    if(!blown){ blown = true; extinguish(); stopMic(); }
+  });
+
+  // Auto prompt on load (user gesture may be required on iOS)
+  window.addEventListener('load', ()=>{
+    // Create a soft stagger on streamers
+    document.querySelectorAll('.streamers span').forEach((s,i)=>{
+      s.style.setProperty('--rot', (Math.random()*6-3)+'deg');
+    });
+
+    // If in secure context, try requesting mic immediately after short delay
+    setTimeout(()=>{
+      if(window.isSecureContext && 'mediaDevices' in navigator){
+        // Do not auto-request on iOS Safari due to user gesture requirement
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        if(!isIOS){
+          startMic();
+        }
+      }
+    }, 800);
+  });
+
+  // Clean up on page hide
+  window.addEventListener('beforeunload', stopMic);
+})();
+</script>
+</body>
+</html>
